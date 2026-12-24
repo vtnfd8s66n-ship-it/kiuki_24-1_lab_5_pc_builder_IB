@@ -113,12 +113,25 @@ const selectedComponents = document.getElementById("selected-components");
 const compatibilityElement = document.getElementById("compatibility");
 const totalElement = document.getElementById("total");
 
+const catalogNote = document.createElement("p");
+
+catalogNote.textContent =
+    "Фотографії ілюстративні. Ціни є умовними.";
+
+catalogList.parentElement.insertBefore(catalogNote, catalogList);
+
 function renderCatalog() {
     catalogList.textContent = "";
 
     components.forEach(component => {
         const card = document.createElement("article");
         card.className = "component-card";
+
+        const image = document.createElement("img");
+
+        image.src = "images/" + component.category + ".jpeg";
+        image.alt = "";
+        image.loading = "lazy";
 
         const title = document.createElement("h3");
         title.textContent = component.name;
@@ -130,6 +143,7 @@ function renderCatalog() {
         price.className = "component-price";
         price.textContent = component.price + " грн";
 
+        card.appendChild(image);
         card.appendChild(title);
         card.appendChild(description);
         card.appendChild(price);

@@ -18,7 +18,9 @@
 
 - Вибір комплектуючих комп'ютера.
 - Відображення характеристик комплектуючих.
-- Перевірка базової сумісності компонентів.
+- Перевірка сумісності сокетів.
+- Перевірка типу оперативної пам'яті.
+- Перевірка потужності блока живлення.
 - Автоматичний розрахунок загальної вартості.
 - Можливість скидання конфігурації.
 
@@ -28,6 +30,7 @@
 - Каталог комплектуючих.
 - Форма вибору компонентів.
 - Блок обраної конфігурації.
+- Блок перевірки сумісності.
 - Блок загальної вартості.
 - Нижня частина сторінки.
 
@@ -49,17 +52,7 @@
 - Публікація за допомогою GitHub Pages.
 - Використання Git для контролю версій.
 
-## 7. Зовнішні матеріали
-
-Зображення комплектуючих та їхні характеристики
-використовуються в інформаційних цілях.
-Джерела матеріалів зазначаються після їх додавання.
-
-## 8. Ліцензія
-
-MIT License.
-
-## 9. Джерела характеристик
+## 7. Джерела характеристик
 
 - AMD: https://www.amd.com/
 - Gigabyte: https://www.gigabyte.com/
@@ -67,3 +60,73 @@ MIT License.
 
 Ціни комплектуючих є умовними та використовуються
 для демонстрації роботи конфігуратора.
+
+Перевірка сумісності має базовий характер.
+
+## 8. Джерела зображень
+
+Фотографії мають ілюстративний характер.
+Усі зображення збережені у форматі JPEG.
+
+### Процесор — cpu.jpeg
+
+Автор: Phiarc.
+Ліцензія: CC BY-SA 4.0.
+
+https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_5600X.jpg
+
+### Материнська плата — motherboard.jpeg
+
+Автор: TorQue Astur.
+Ліцензія: CC BY-SA 3.0.
+
+https://commons.wikimedia.org/wiki/File:Placa_base_microATX.JPG
+
+### Відеокарта — gpu.jpeg
+
+Автор: PantheraLeo1359531.
+Ліцензія: CC BY 4.0.
+
+https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_2080_VENTUS_OC_DSC6358.jpg
+
+### Оперативна пам'ять — ram.jpeg
+
+Автор: ElooKoN.
+Ліцензія: CC BY-SA 4.0.
+
+https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg
+
+### Накопичувач — storage.jpeg
+
+Автор: User5515.
+Ліцензія: CC0 1.0.
+
+https://commons.wikimedia.org/wiki/File:NVMe_SSd.jpg
+
+### Блок живлення — psu.jpeg
+
+ASUS TUF Gaming 750B.
+Джерело: ROZETKA.
+
+https://hard.rozetka.com.ua/ua/asus_tuf_gaming_750b/p260704411/
+
+### Корпус — case.jpeg
+
+MSI MAG Forge 330R Airflow.
+Джерело: ROZETKA.
+
+https://hard.rozetka.com.ua/ua/msi-mag-forge-330r-airflow/p578568889/
+
+## 9. Ліцензії зображень
+
+- https://creativecommons.org/licenses/by-sa/4.0/
+- https://creativecommons.org/licenses/by-sa/3.0/
+- https://creativecommons.org/licenses/by/4.0/
+- https://creativecommons.org/publicdomain/zero/1.0/
+
+## 10. Ліцензія проєкту
+
+MIT License.
+
+Ліцензія MIT поширюється на вихідний код проєкту.
+Зовнішні зображення зберігають власні умови використання.
