@@ -46,7 +46,7 @@ const components = [
     {
         category: "ram",
         name: "DDR4 16 ГБ",
-        description: "2 x 8 ГБ, 3200 МГц",
+        description: "2 x 8 ГБ, 3200 МТ/с",
         memory: "DDR4",
         price: 1800
     },
@@ -97,7 +97,21 @@ const components = [
     }
 ];
 
+const categories = [
+    "cpu",
+    "motherboard",
+    "gpu",
+    "ram",
+    "storage",
+    "psu",
+    "case"
+];
+
 const catalogList = document.getElementById("catalog-list");
+const builderForm = document.getElementById("builder-form");
+const selectedComponents = document.getElementById("selected-components");
+const compatibilityElement = document.getElementById("compatibility");
+const totalElement = document.getElementById("total");
 
 function renderCatalog() {
     catalogList.textContent = "";
@@ -127,7 +141,6 @@ function renderCatalog() {
 function fillSelects() {
     components.forEach((component, index) => {
         const select = document.getElementById(component.category);
-
         const option = document.createElement("option");
 
         option.value = index;
@@ -138,5 +151,103 @@ function fillSelects() {
     });
 }
 
+function checkCompatibility(selected, count) {
+    const errors = [];
+
+    if (selected.cpu && selected.motherboard) {
+        if (selected.cpu.socket !== selected.motherboard.socket) {
+            errors.push(
+                "Несумісні сокети процесора та материнської плати."
+            );
+        }
+    }
+
+    if (selected.ram && selected.motherboard) {
+        if (selected.ram.memory !== selected.motherboard.memory) {
+            errors.push(
+                "Материнська плата не підтримує обраний тип пам'яті."
+            );
+        }
+    }
+
+    if (selected.gpu && selected.psu) {
+        if (selected.psu.power < selected.gpu.minPower) {
+            errors.push(
+                "Недостатня потужність блока живлення."
+            );
+        }
+    }
+
+    if (errors.length > 0) {
+        compatibilityElement.textContent = errors.join(" ");
+        compatibilityElement.style.color = "#a94442";
+    } else if (count === categories.length) {
+        compatibilityElement.textContent =
+            "Базову перевірку сумісності пройдено.";
+
+        compatibilityElement.style.color = "#26733d";
+    } else {
+        compatibilityElement.textContent =
+            "Оберіть усі комплектуючі для завершення перевірки.";
+
+        compatibilityElement.style.color = "#263445";
+    }
+}
+
+function updateConfiguration() {
+    let total = 0;
+    let count = 0;
+
+    const selected = {};
+
+    selectedComponents.textContent = "";
+
+    categories.forEach(category => {
+        const select = document.getElementById(category);
+
+        if (select.value !== "") {
+            const component = components[Number(select.value)];
+
+            selected[category] = component;
+
+            total += component.price;
+            count++;
+
+            const item = document.createElement("li");
+
+            item.textContent =
+                component.name + " — " + component.price + " грн";
+
+            selectedComponents.appendChild(item);
+        }
+    });
+
+    if (count === 0) {
+        const item = document.createElement("li");
+
+        item.textContent = "Комплектуючі ще не обрано.";
+
+        selectedComponents.appendChild(item);
+    }
+
+    totalElement.textContent = total;
+
+    checkCompatibility(selected, count);
+}
+
+function resetConfiguration(event) {
+    event.preventDefault();
+
+    categories.forEach(category => {
+        document.getElementById(category).value = "";
+    });
+
+    updateConfiguration();
+}
+
+builderForm.addEventListener("change", updateConfiguration);
+builderForm.addEventListener("reset", resetConfiguration);
+
 renderCatalog();
 fillSelects();
+updateConfiguration();
