@@ -58,3 +58,12 @@
 ## 8. Ліцензія
 
 MIT License.
+
+## 9. Джерела характеристик
+
+- AMD: https://www.amd.com/
+- Gigabyte: https://www.gigabyte.com/
+- NVIDIA: https://www.nvidia.com/
+
+Ціни комплектуючих є умовними та використовуються
+для демонстрації роботи конфігуратора.
