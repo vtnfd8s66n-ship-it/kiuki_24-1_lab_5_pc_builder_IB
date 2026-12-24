@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Конфігуратор ПК</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>PC Builder</h1>
+    <p>Конфігуратор персонального комп'ютера</p>
+
+    <nav>
+        <a href="#about">Про конфігуратор</a>
+        <a href="#catalog">Комплектуючі</a>
+        <a href="#builder">Зібрати ПК</a>
+    </nav>
+</header>
+
+<main>
+
+    <section id="about">
+        <h2>Збери свій персональний комп'ютер</h2>
+
+        <p>
+            Обирайте комплектуючі для навчання, роботи та ігор.
+            Перевіряйте їхню сумісність і розраховуйте
+            загальну вартість конфігурації.
+        </p>
+
+        <a href="#builder" class="button">Почати збірку</a>
+    </section>
+
+    <section id="catalog">
+        <h2>Каталог комплектуючих</h2>
+
+        <div id="catalog-list" class="catalog-list"></div>
+    </section>
+
+    <section id="builder">
+        <h2>Конфігуратор ПК</h2>
+
+        <div class="builder-container">
+
+            <form id="builder-form">
+
+                <label for="cpu">Процесор:</label>
+                <select id="cpu" name="cpu">
+                    <option value="">Оберіть процесор</option>
+                </select>
+
+                <label for="motherboard">Материнська плата:</label>
+                <select id="motherboard" name="motherboard">
+                    <option value="">Оберіть материнську плату</option>
+                </select>
+
+                <label for="gpu">Відеокарта:</label>
+                <select id="gpu" name="gpu">
+                    <option value="">Оберіть відеокарту</option>
+                </select>
+
+                <label for="ram">Оперативна пам'ять:</label>
+                <select id="ram" name="ram">
+                    <option value="">Оберіть оперативну пам'ять</option>
+                </select>
+
+                <label for="storage">Накопичувач:</label>
+                <select id="storage" name="storage">
+                    <option value="">Оберіть накопичувач</option>
+                </select>
+
+                <label for="psu">Блок живлення:</label>
+                <select id="psu" name="psu">
+                    <option value="">Оберіть блок живлення</option>
+                </select>
+
+                <label for="case">Корпус:</label>
+                <select id="case" name="case">
+                    <option value="">Оберіть корпус</option>
+                </select>
+
+                <button type="reset">Скинути конфігурацію</button>
+
+            </form>
+
+            <aside class="summary">
+                <h2>Ваша конфігурація</h2>
+
+                <ul id="selected-components">
+                    <li>Комплектуючі ще не обрано.</li>
+                </ul>
+
+                <h3>Сумісність компонентів</h3>
+
+                <p id="compatibility" role="status">
+                    Оберіть комплектуючі для перевірки.
+                </p>
+
+                <h3>Загальна вартість</h3>
+
+                <p class="total-price">
+                    <output id="total">0</output> грн
+                </p>
+            </aside>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>PC Builder — навчальний вебресурс</p>
+    <p>Братащук І.М. | КІУКІ 24-1 | 2026</p>
+</footer>
+
+</body>
+</html>
